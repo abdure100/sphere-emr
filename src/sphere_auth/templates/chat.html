@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - OpenClaw Clone{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <header class="chat-header">
+        <h1>Chat Interface</h1>
+        <nav class="chat-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/chat" class="nav-link active">Chat</a>
+            <a href="/runs" class="nav-link">Runs</a>
+            <a href="/tools" class="nav-link">Tools</a>
+            <a href="/models" class="nav-link">Models</a>
+            <a href="/memory" class="nav-link">Memory</a>
+        </nav>
+    </header>
+
+    <div class="chat-layout">
+        <!-- Left Sidebar - Chats List -->
+        <aside class="sidebar-left">
+            <h3>Conversations</h3>
+            <div id="chat-list" class="chat-list">
+                <!-- Chat items will be populated by HTMX -->
+                <div class="chat-item active">New Chat</div>
+                <div class="chat-item">Previous Chat</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will appear here -->
+                <div class="message bot-message">
+                    <div class="message-content">Hello! How can I assist you today?</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form" hx-post="/chat" hx-target="#chat-messages" hx-swap="beforeend">
+                    <input type="text" id="message-input" name="message" placeholder="Type your message..." required>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Right Inspector Panel -->
+        <aside class="sidebar-right">
+            <h3>Inspector</h3>
+            <div class="inspector-content">
+                <h4>Active Tools</h4>
+                <div id="active-tools" class="tools-list">
+                    <!-- Tools will be displayed here -->
+                </div>
+                
+                <h4>Memory</h4>
+                <div id="memory-preview" class="memory-preview">
+                    <!-- Memory preview will be shown here -->
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

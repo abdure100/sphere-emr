@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Tools - OpenClaw Clone{% endblock %}
+
+{% block content %}
+<div class="tools-container">
+    <header class="tools-header">
+        <h1>Tools Registry</h1>
+        <nav class="tools-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/chat" class="nav-link">Chat</a>
+            <a href="/runs" class="nav-link">Runs</a>
+            <a href="/tools" class="nav-link active">Tools</a>
+            <a href="/models" class="nav-link">Models</a>
+            <a href="/memory" class="nav-link">Memory</a>
+        </nav>
+    </header>
+
+    <div class="tools-content">
+        <div class="tools-header">
+            <h2>Available Tools</h2>
+            <button id="refresh-tools" hx-get="/api/tools" hx-target="#tools-list" hx-swap="innerHTML">Refresh Tools</button>
+        </div>
+
+        <div id="tools-list" class="tools-list">
+            <!-- Tools will be populated by HTMX -->
+            <div class="tool-item">
+                <div class="tool-header">
+                    <span class="tool-name">FileMaker Query</span>
+                </div>
+                <div class="tool-description">Query FileMaker database</div>
+                <div class="tool-actions">
+                    <button class="test-tool">Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

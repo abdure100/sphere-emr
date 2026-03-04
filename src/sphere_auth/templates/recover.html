@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recover Password - Authentication Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .recover-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffc107;
+            color: black;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #e0aa00;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .links {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .links a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="recover-container">
+        <h2>Recover Your Password</h2>
+        <p>Enter your email address and we'll send you a link to reset your password.</p>
+        
+        <form id="recoverForm">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <button type="submit">Send Reset Link</button>
+        </form>
+        <div id="message"></div>
+        <div class="links">
+            <a href="/login">Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('recoverForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const messageDiv = document.getElementById('message');
+            
+            // Show loading state
+            messageDiv.innerHTML = '<p>Sending reset link...</p>';
+            
+            try {
+                // Determine protocol based on environment
+                const protocol = window.location.protocol;
+                const baseUrl = protocol + '//' + window.location.host;
+                const response = await fetch(baseUrl + '/auth/recover', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.innerHTML = `<p class="success">${result.message}</p>`;
+                    console.log('Reset link sent:', result);
+                    alert('Password reset link sent successfully!');
+                    // Redirect to login page after sending reset link
+                    window.location.href = '/login';
+                } else {
+                    messageDiv.innerHTML = `<p class="error">${result.detail || 'Failed to send reset link'}</p>`;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `<p class="error">Network error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

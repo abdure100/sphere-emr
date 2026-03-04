@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #555;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .url {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Authentication Service</h1>
+        
+        <div class="section">
+            <h2>Available Services</h2>
+            <p>This system provides authentication services using FastAPI and integrates with FileMaker Server via MCP.</p>
+            
+            <h3>MCP Server</h3>
+            <p>The MCP (Model Control Protocol) server handles database operations with FileMaker Server.</p>
+            <div class="url">http://localhost:8081</div>
+            
+            <h3>Authentication Service</h3>
+            <p>The FastAPI authentication service handles login, signup, and token validation.</p>
+            <div class="url">http://localhost:5002</div>
+        </div>
+        
+        <div class="section">
+            <h2>Login</h2>
+            <p>To login, you can use the following URL in your browser:</p>
+            <div class="url">http://localhost:5002/login</div>
+            
+            <p>Or use the dedicated login form:</p>
+            <a href="/login" class="btn">Go to Login Page</a>
+        </div>
+        
+        <div class="section">
+            <h2>Endpoints</h2>
+            <p>Authentication service endpoints:</p>
+            <ul>
+                <li><strong>POST /auth/login</strong> - Authenticate user</li>
+                <li><strong>POST /auth/signup</strong> - Register new user</li>
+                <li><strong>POST /auth/validate</strong> - Validate authentication token</li>
+                <li><strong>POST /auth/send_claim</strong> - Submit a claim to FileMaker</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

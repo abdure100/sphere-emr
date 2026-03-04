@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Models - OpenClaw Clone{% endblock %}
+
+{% block content %}
+<div class="models-container">
+    <header class="models-header">
+        <h1>Model Gateway</h1>
+        <nav class="models-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/chat" class="nav-link">Chat</a>
+            <a href="/runs" class="nav-link">Runs</a>
+            <a href="/tools" class="nav-link">Tools</a>
+            <a href="/models" class="nav-link active">Models</a>
+            <a href="/memory" class="nav-link">Memory</a>
+        </nav>
+    </header>
+
+    <div class="models-content">
+        <div class="models-header">
+            <h2>Available Models</h2>
+            <button id="refresh-models" hx-get="/api/models" hx-target="#models-list" hx-swap="innerHTML">Refresh Models</button>
+        </div>
+
+        <div id="models-list" class="models-list">
+            <!-- Models will be populated by HTMX -->
+            <div class="model-item">
+                <div class="model-header">
+                    <span class="model-name">GPT-4</span>
+                    <span class="model-status healthy">healthy</span>
+                </div>
+                <div class="model-provider">Provider: OpenAI</div>
+                <div class="model-actions">
+                    <button class="ping-model">Ping</button>
+                    <button class="set-default">Set Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

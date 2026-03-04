@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Runs - OpenClaw Clone{% endblock %}
+
+{% block content %}
+<div class="runs-container">
+    <header class="runs-header">
+        <h1>Agent Runs</h1>
+        <nav class="runs-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/chat" class="nav-link">Chat</a>
+            <a href="/runs" class="nav-link active">Runs</a>
+            <a href="/tools" class="nav-link">Tools</a>
+            <a href="/models" class="nav-link">Models</a>
+            <a href="/memory" class="nav-link">Memory</a>
+        </nav>
+    </header>
+
+    <div class="runs-content">
+        <div class="runs-controls">
+            <button id="refresh-runs" hx-get="/api/runs" hx-target="#runs-list" hx-swap="innerHTML">Refresh Runs</button>
+            <button id="create-run">Create New Run</button>
+        </div>
+
+        <div id="runs-list" class="runs-list">
+            <!-- Runs will be populated by HTMX -->
+            <div class="run-item">
+                <div class="run-header">
+                    <span class="run-id">run_001</span>
+                    <span class="run-status completed">completed</span>
+                </div>
+                <div class="run-details">
+                    <span>Started: 2023-05-15T10:30:00Z</span>
+                    <span>Finished: 2023-05-15T10:32:00Z</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

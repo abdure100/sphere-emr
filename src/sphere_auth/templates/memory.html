@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Memory - OpenClaw Clone{% endblock %}
+
+{% block content %}
+<div class="memory-container">
+    <header class="memory-header">
+        <h1>Memory Store</h1>
+        <nav class="memory-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/chat" class="nav-link">Chat</a>
+            <a href="/runs" class="nav-link">Runs</a>
+            <a href="/tools" class="nav-link">Tools</a>
+            <a href="/models" class="nav-link">Models</a>
+            <a href="/memory" class="nav-link active">Memory</a>
+        </nav>
+    </header>
+
+    <div class="memory-content">
+        <div class="memory-search">
+            <h2>Search Memories</h2>
+            <form id="memory-search-form" hx-post="/api/memory/search" hx-target="#memory-results" hx-swap="innerHTML">
+                <input type="text" id="memory-query" name="query" placeholder="Enter search query...">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div id="memory-results" class="memory-results">
+            <!-- Search results will appear here -->
+            <div class="memory-result">
+                <div class="memory-content">Sample memory entry 1</div>
+                <div class="memory-source">Source: filemaker_query</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
